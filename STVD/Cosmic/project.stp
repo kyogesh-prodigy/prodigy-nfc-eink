@@ -1,0 +1,1085 @@
+;	STMicroelectronics Project file
+
+[Version]
+Keyword=ST7Project
+Number=1.3
+
+[Project]
+Name=project
+Toolset=STM8 Cosmic
+
+[Config]
+0=Config.0
+1=Config.1
+
+[Config.0]
+ConfigName=Debug
+Target=project.elf
+OutputFolder=Debug
+Debug=$(TargetFName)
+
+[Config.1]
+ConfigName=Release
+Target=project.elf
+OutputFolder=Release
+Debug=$(TargetFName)
+
+[Root]
+ElemType=Project
+PathName=project
+Child=Root.STM8L15x_StdPeriph_Driver
+Config.0=Root.Config.0
+Config.1=Root.Config.1
+
+[Root.Config.0]
+Settings.0.0=Root.Config.0.Settings.0
+Settings.0.1=Root.Config.0.Settings.1
+Settings.0.2=Root.Config.0.Settings.2
+Settings.0.3=Root.Config.0.Settings.3
+Settings.0.4=Root.Config.0.Settings.4
+Settings.0.5=Root.Config.0.Settings.5
+Settings.0.6=Root.Config.0.Settings.6
+Settings.0.7=Root.Config.0.Settings.7
+Settings.0.8=Root.Config.0.Settings.8
+
+[Root.Config.1]
+Settings.1.0=Root.Config.1.Settings.0
+Settings.1.1=Root.Config.1.Settings.1
+Settings.1.2=Root.Config.1.Settings.2
+Settings.1.3=Root.Config.1.Settings.3
+Settings.1.4=Root.Config.1.Settings.4
+Settings.1.5=Root.Config.1.Settings.5
+Settings.1.6=Root.Config.1.Settings.6
+Settings.1.7=Root.Config.1.Settings.7
+Settings.1.8=Root.Config.1.Settings.8
+
+[Root.Config.0.Settings.0]
+String.6.0=2014,2,24,11,31,34
+String.100.0=ST Assembler Linker
+String.100.1=ST7 Cosmic
+String.100.2=STM8 Cosmic
+String.100.3=ST7 Metrowerks V1.1
+String.100.4=Raisonance
+String.101.0=STM8 Cosmic
+String.102.0=C:\Program Files\COSMIC\CXSTM8_32K
+String.103.0=
+String.104.0=Hstm8
+String.105.0=Lib
+String.106.0=Debug
+String.107.0=project.elf
+Int.108=1
+
+[Root.Config.0.Settings.1]
+String.6.0=2014,2,24,11,31,34
+String.100.0=$(TargetFName)
+String.101.0=
+String.102.0=
+String.103.0=.\;..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc;..\..\..\..\libraries\stm8l15x_stdperiph_driver\src;..\..\..\..\libraries\stmtouch_driver\inc;..\..\..\..\libraries\stmtouch_driver\src;..\..\inc;..\..\src;..\..\..\..\source\inc;..\..\..\..\source\src;..\..\..\..\libraries\epaper_display_cog_driver\inc;..\..\..\..\libraries\epaper_display_cog_driver\src;
+
+[Root.Config.0.Settings.2]
+String.2.0=
+String.6.0=2014,2,24,12,15,57
+String.100.0=STM8L152K6
+
+[Root.Config.0.Settings.3]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 +modsl0 -customDebCompat -customOpt +compact +split -customC-pp -customLst -l -dSTM8L15X_MD -dTSLPRM_STM8L1XX_SW_ACQ -i..\..\..\..\libraries\epaper_display_cog_driver\inc -i..\..\..\..\epd\inc -i..\..\..\..\source\inc -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,3,4,16,3,6
+
+[Root.Config.0.Settings.4]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 -xx -l $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.Config.0.Settings.5]
+String.2.0=Running Pre-Link step
+String.6.0=2014,2,24,11,31,34
+String.8.0=
+
+[Root.Config.0.Settings.6]
+String.2.0=Running Linker
+String.3.0=clnk -customMapFile -customMapFile-m $(OutputPath)$(TargetSName).map -fakeRunConv -fakeInteger -fakeSemiAutoGen $(ToolsetLibOpts) -o $(OutputPath)$(TargetSName).sm8 -fakeOutFile$(ProjectSFile).elf -customCfgFile $(OutputPath)$(TargetSName).lkf -fakeVectFilestm8_interrupt_vector.c -fakeStartupcrtsi0.sm8 
+String.3.1=cvdwarf $(OutputPath)$(TargetSName).sm8 -fakeVectAddr0x8000
+String.4.0=$(OutputPath)$(TargetFName)
+String.5.0=$(OutputPath)$(TargetSName).map $(OutputPath)$(TargetSName).st7 $(OutputPath)$(TargetSName).s19
+String.6.0=2014,3,3,17,39,15
+String.100.0=
+String.101.0=crtsi.st7
+String.102.0=+seg .const -b 0x8080 -m 0x7f80 -n .const -it 
+String.102.1=+seg .text -a .const -n .text 
+String.102.2=+seg .eeprom -b 0x1000 -m 0x400 -n .eeprom 
+String.102.3=+seg .bsct -b 0x0 -m 0x100 -n .bsct 
+String.102.4=+seg .ubsct -a .bsct -n .ubsct 
+String.102.5=+seg .bit -a .ubsct -n .bit -id 
+String.102.6=+seg .share -a .bit -n .share -is 
+String.102.7=+seg .data -b 0x100 -m 0x4ff -n .data 
+String.102.8=+seg .bss -a .data -n .bss
+String.103.0=Code,Constants[0x8080-0xffff]=.const,.text
+String.103.1=Eeprom[0x1000-0x13ff]=.eeprom
+String.103.2=Zero Page[0x0-0xff]=.bsct,.ubsct,.bit,.share
+String.103.3=Ram[0x100-0x5fe]=.data,.bss
+String.104.0=0x7ff
+Int.0=0
+Int.1=0
+
+[Root.Config.0.Settings.7]
+String.2.0=Running Post-Build step
+String.3.0=chex -fi -o $(OutputPath)$(TargetSName).hex $(OutputPath)$(TargetSName).sm8
+String.3.1=size $(OutputPath)$(TargetSName).map
+String.6.0=2014,3,12,19,20,35
+
+[Root.Config.0.Settings.8]
+String.2.0=Performing Custom Build on $(InputFile)
+String.6.0=2014,2,24,11,31,34
+
+[Root.Config.1.Settings.0]
+String.6.0=2014,2,24,11,31,34
+String.100.0=ST Assembler Linker
+String.100.1=ST7 Cosmic
+String.100.2=STM8 Cosmic
+String.100.3=ST7 Metrowerks V1.1
+String.100.4=Raisonance
+String.101.0=STM8 Cosmic
+String.102.0=C:\Program Files\COSMIC\CXSTM8_32K
+String.103.0=
+String.104.0=Hstm8
+String.105.0=Lib
+String.106.0=Release
+String.107.0=project.elf
+Int.108=1
+
+[Root.Config.1.Settings.1]
+String.6.0=2014,2,24,11,31,34
+String.100.0=$(TargetFName)
+String.101.0=
+String.103.0=.\;..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc;..\..\..\..\libraries\stm8l15x_stdperiph_driver\src;..\..\..\..\libraries\stmtouch_driver\inc;..\..\..\..\libraries\stmtouch_driver\src;..\..\inc;..\..\src;..\..\..\..\source\inc;..\..\..\..\source\src;..\..\..\..\libraries\epaper_display_cog_driver\inc;..\..\..\..\libraries\epaper_display_cog_driver\src;
+
+[Root.Config.1.Settings.2]
+String.2.0=
+String.6.0=2014,2,24,12,15,57
+String.100.0=STM8L152K6
+
+[Root.Config.1.Settings.3]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 -i..\..\..\..\libraries\epaper_display_cog_driver\inc  -i..\..\..\..\epd\inc  -i..\..\..\..\source\inc  -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc +mods0 -customC-pp $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.Config.1.Settings.4]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.Config.1.Settings.5]
+String.2.0=Running Pre-Link step
+String.6.0=2014,2,24,11,31,34
+
+[Root.Config.1.Settings.6]
+String.2.0=Running Linker
+String.3.0=clnk -fakeRunConv -fakeInteger -fakeSemiAutoGen $(ToolsetLibOpts) -o $(OutputPath)$(TargetSName).sm8 -fakeOutFile$(ProjectSFile).elf -customCfgFile $(OutputPath)$(TargetSName).lkf -fakeVectFilestm8_interrupt_vector.c -fakeStartupcrtsi0.sm8 
+String.3.1=cvdwarf $(OutputPath)$(TargetSName).sm8 -fakeVectAddr0x8000
+String.4.0=$(OutputPath)$(TargetFName)
+String.5.0=$(OutputPath)$(TargetSName).map $(OutputPath)$(TargetSName).st7 $(OutputPath)$(TargetSName).s19
+String.6.0=2014,2,24,11,31,34
+String.101.0=crtsi.st7
+String.102.0=+seg .const -b 0x8080 -m 0x7f80 -n .const -it 
+String.102.1=+seg .text -a .const -n .text 
+String.102.2=+seg .eeprom -b 0x1000 -m 0x400 -n .eeprom 
+String.102.3=+seg .bsct -b 0x0 -m 0x100 -n .bsct 
+String.102.4=+seg .ubsct -a .bsct -n .ubsct 
+String.102.5=+seg .bit -a .ubsct -n .bit -id 
+String.102.6=+seg .share -a .bit -n .share -is 
+String.102.7=+seg .data -b 0x100 -m 0x4ff -n .data 
+String.102.8=+seg .bss -a .data -n .bss
+String.103.0=Code,Constants[0x8080-0xffff]=.const,.text
+String.103.1=Eeprom[0x1000-0x13ff]=.eeprom
+String.103.2=Zero Page[0x0-0xff]=.bsct,.ubsct,.bit,.share
+String.103.3=Ram[0x100-0x5fe]=.data,.bss
+String.104.0=0x7ff
+Int.0=0
+Int.1=0
+
+[Root.Config.1.Settings.7]
+String.2.0=Running Post-Build step
+String.3.0=chex -o $(OutputPath)$(TargetSName).s19 $(OutputPath)$(TargetSName).sm8
+String.6.0=2014,2,24,11,31,34
+
+[Root.Config.1.Settings.8]
+String.2.0=Performing Custom Build on $(InputFile)
+String.6.0=2014,2,24,11,31,34
+
+[Root.STM8L15x_StdPeriph_Driver]
+ElemType=Folder
+PathName=STM8L15x_StdPeriph_Driver
+Child=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc
+Next=Root.Source
+Config.0=Root.STM8L15x_StdPeriph_Driver.Config.0
+Config.1=Root.STM8L15x_StdPeriph_Driver.Config.1
+
+[Root.STM8L15x_StdPeriph_Driver.Config.0]
+Settings.0.0=Root.STM8L15x_StdPeriph_Driver.Config.0.Settings.0
+Settings.0.1=Root.STM8L15x_StdPeriph_Driver.Config.0.Settings.1
+Settings.0.2=Root.STM8L15x_StdPeriph_Driver.Config.0.Settings.2
+Settings.0.3=Root.STM8L15x_StdPeriph_Driver.Config.0.Settings.3
+
+[Root.STM8L15x_StdPeriph_Driver.Config.1]
+Settings.1.0=Root.STM8L15x_StdPeriph_Driver.Config.1.Settings.0
+Settings.1.1=Root.STM8L15x_StdPeriph_Driver.Config.1.Settings.1
+Settings.1.2=Root.STM8L15x_StdPeriph_Driver.Config.1.Settings.2
+Settings.1.3=Root.STM8L15x_StdPeriph_Driver.Config.1.Settings.3
+
+[Root.STM8L15x_StdPeriph_Driver.Config.0.Settings.0]
+String.6.0=2014,2,24,11,33,52
+String.8.0=Debug
+Int.0=0
+Int.1=0
+
+[Root.STM8L15x_StdPeriph_Driver.Config.0.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 +modsl0 -customDebCompat -customOpt +compact +split -customC-pp -customLst -l -dSTM8L15X_MD -dTSLPRM_STM8L1XX_SW_ACQ -i..\..\..\..\libraries\epaper_display_cog_driver\inc -i..\..\..\..\epd\inc -i..\..\..\..\source\inc -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,3,4,16,3,6
+
+[Root.STM8L15x_StdPeriph_Driver.Config.0.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 -xx -l $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.STM8L15x_StdPeriph_Driver.Config.0.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.STM8L15x_StdPeriph_Driver.Config.1.Settings.0]
+String.6.0=2014,2,24,11,33,52
+String.8.0=Release
+Int.0=0
+Int.1=0
+
+[Root.STM8L15x_StdPeriph_Driver.Config.1.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 -i..\..\..\..\libraries\epaper_display_cog_driver\inc  -i..\..\..\..\epd\inc  -i..\..\..\..\source\inc  -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc +mods0 -customC-pp $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.STM8L15x_StdPeriph_Driver.Config.1.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.STM8L15x_StdPeriph_Driver.Config.1.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc]
+ElemType=Folder
+PathName=STM8L15x_StdPeriph_Driver\inc
+Child=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_adc.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_adc.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_adc.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_aes.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_aes.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_aes.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_beep.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_beep.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_beep.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_clk.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_clk.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_clk.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_comp.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_comp.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_comp.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_dac.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_dac.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_dac.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_dma.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_dma.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_dma.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_exti.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_exti.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_exti.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_flash.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_flash.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_flash.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_gpio.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_gpio.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_gpio.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_i2c.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_i2c.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_i2c.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_irtim.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_irtim.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_irtim.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_itc.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_itc.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_itc.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_iwdg.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_iwdg.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_iwdg.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_lcd.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_lcd.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_lcd.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_pwr.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_pwr.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_pwr.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_rst.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_rst.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_rst.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_rtc.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_rtc.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_rtc.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_spi.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_spi.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_spi.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_syscfg.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_syscfg.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_syscfg.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim1.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim1.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim1.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim2.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim2.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim2.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim3.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim3.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim3.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim4.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim4.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim4.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim5.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim5.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_tim5.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_usart.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_usart.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_usart.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_wfe.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_wfe.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_wfe.h
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_wwdg.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\inc...\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_wwdg.h]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc\stm8l15x_wwdg.h
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src]
+ElemType=Folder
+PathName=STM8L15x_StdPeriph_Driver\src
+Child=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_adc.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_adc.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_adc.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_aes.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_aes.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_aes.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_beep.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_beep.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_beep.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_clk.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_clk.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_clk.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_comp.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_comp.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_comp.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_dac.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_dac.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_dac.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_dma.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_dma.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_dma.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_exti.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_exti.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_exti.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_flash.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_flash.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_flash.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_gpio.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_gpio.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_gpio.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_i2c.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_i2c.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_i2c.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_irtim.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_irtim.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_irtim.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_itc.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_itc.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_itc.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_iwdg.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_iwdg.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_iwdg.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_lcd.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_lcd.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_lcd.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_pwr.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_pwr.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_pwr.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_rst.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_rst.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_rst.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_rtc.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_rtc.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_rtc.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_spi.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_spi.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_spi.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_syscfg.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_syscfg.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_syscfg.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim1.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim1.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim1.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim2.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim2.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim2.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim3.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim3.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim3.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim4.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim4.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim4.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim5.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim5.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_tim5.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_usart.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_usart.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_usart.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_wfe.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_wfe.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_wfe.c
+Next=Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_wwdg.c
+
+[Root.STM8L15x_StdPeriph_Driver.STM8L15x_StdPeriph_Driver\src...\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_wwdg.c]
+ElemType=File
+PathName=..\..\..\..\libraries\stm8l15x_stdperiph_driver\src\stm8l15x_wwdg.c
+
+[Root.Source]
+ElemType=Folder
+PathName=Source
+Child=Root.Source.Source\inc
+Next=Root.User
+Config.0=Root.Source.Config.0
+Config.1=Root.Source.Config.1
+
+[Root.Source.Config.0]
+Settings.0.0=Root.Source.Config.0.Settings.0
+Settings.0.1=Root.Source.Config.0.Settings.1
+Settings.0.2=Root.Source.Config.0.Settings.2
+Settings.0.3=Root.Source.Config.0.Settings.3
+
+[Root.Source.Config.1]
+Settings.1.0=Root.Source.Config.1.Settings.0
+Settings.1.1=Root.Source.Config.1.Settings.1
+Settings.1.2=Root.Source.Config.1.Settings.2
+Settings.1.3=Root.Source.Config.1.Settings.3
+
+[Root.Source.Config.0.Settings.0]
+String.6.0=2014,3,4,13,55,43
+String.8.0=Debug
+Int.0=0
+Int.1=0
+
+[Root.Source.Config.0.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 +modsl0 -customDebCompat -customOpt +compact +split -customC-pp -customLst -l -dSTM8L15X_MD -dTSLPRM_STM8L1XX_SW_ACQ -i..\..\..\..\libraries\epaper_display_cog_driver\inc -i..\..\..\..\epd\inc -i..\..\..\..\source\inc -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,3,4,16,3,6
+
+[Root.Source.Config.0.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 -xx -l $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.Source.Config.0.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.Source.Config.1.Settings.0]
+String.6.0=2014,3,4,13,55,43
+String.8.0=Release
+Int.0=0
+Int.1=0
+
+[Root.Source.Config.1.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 -i..\..\..\..\libraries\epaper_display_cog_driver\inc  -i..\..\..\..\epd\inc  -i..\..\..\..\source\inc  -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc +mods0 -customC-pp $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.Source.Config.1.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.Source.Config.1.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.Source.Source\inc]
+ElemType=Folder
+PathName=Source\inc
+Child=Root.Source.Source\inc...\..\..\..\source\inc\sic_exti.h
+Next=Root.Source.Source\src
+
+[Root.Source.Source\inc...\..\..\..\source\inc\sic_exti.h]
+ElemType=File
+PathName=..\..\..\..\source\inc\sic_exti.h
+Next=Root.Source.Source\inc...\..\..\..\source\inc\sic_4310.h
+
+[Root.Source.Source\inc...\..\..\..\source\inc\sic_4310.h]
+ElemType=File
+PathName=..\..\..\..\source\inc\sic_4310.h
+Next=Root.Source.Source\inc...\..\..\..\source\inc\sic_types.h
+
+[Root.Source.Source\inc...\..\..\..\source\inc\sic_types.h]
+ElemType=File
+PathName=..\..\..\..\source\inc\sic_types.h
+Next=Root.Source.Source\inc...\..\..\..\source\inc\sic_eink.h
+
+[Root.Source.Source\inc...\..\..\..\source\inc\sic_eink.h]
+ElemType=File
+PathName=..\..\..\..\source\inc\sic_eink.h
+Next=Root.Source.Source\inc...\..\..\..\source\inc\sic_usart.h
+
+[Root.Source.Source\inc...\..\..\..\source\inc\sic_usart.h]
+ElemType=File
+PathName=..\..\..\..\source\inc\sic_usart.h
+Next=Root.Source.Source\inc...\..\..\..\source\inc\sic_flash.h
+
+[Root.Source.Source\inc...\..\..\..\source\inc\sic_flash.h]
+ElemType=File
+PathName=..\..\..\..\source\inc\sic_flash.h
+
+[Root.Source.Source\src]
+ElemType=Folder
+PathName=Source\src
+Child=Root.Source.Source\src...\..\..\..\source\src\sic_exti.c
+
+[Root.Source.Source\src...\..\..\..\source\src\sic_exti.c]
+ElemType=File
+PathName=..\..\..\..\source\src\sic_exti.c
+Next=Root.Source.Source\src...\..\..\..\source\src\sic_4310.c
+
+[Root.Source.Source\src...\..\..\..\source\src\sic_4310.c]
+ElemType=File
+PathName=..\..\..\..\source\src\sic_4310.c
+Next=Root.Source.Source\src...\..\..\..\source\src\sic_eink.c
+
+[Root.Source.Source\src...\..\..\..\source\src\sic_eink.c]
+ElemType=File
+PathName=..\..\..\..\source\src\sic_eink.c
+Next=Root.Source.Source\src...\..\..\..\source\src\sic_usart.c
+
+[Root.Source.Source\src...\..\..\..\source\src\sic_usart.c]
+ElemType=File
+PathName=..\..\..\..\source\src\sic_usart.c
+Next=Root.Source.Source\src...\..\..\..\source\src\sic_flash.c
+
+[Root.Source.Source\src...\..\..\..\source\src\sic_flash.c]
+ElemType=File
+PathName=..\..\..\..\source\src\sic_flash.c
+
+[Root.User]
+ElemType=Folder
+PathName=User
+Child=Root.User.User\inc
+Next=Root.User_ePaper
+Config.0=Root.User.Config.0
+Config.1=Root.User.Config.1
+
+[Root.User.Config.0]
+Settings.0.0=Root.User.Config.0.Settings.0
+Settings.0.1=Root.User.Config.0.Settings.1
+Settings.0.2=Root.User.Config.0.Settings.2
+Settings.0.3=Root.User.Config.0.Settings.3
+
+[Root.User.Config.1]
+Settings.1.0=Root.User.Config.1.Settings.0
+Settings.1.1=Root.User.Config.1.Settings.1
+Settings.1.2=Root.User.Config.1.Settings.2
+Settings.1.3=Root.User.Config.1.Settings.3
+
+[Root.User.Config.0.Settings.0]
+String.6.0=2014,2,24,11,33,25
+String.8.0=Debug
+Int.0=0
+Int.1=0
+
+[Root.User.Config.0.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 +modsl0 -customDebCompat -customOpt +compact +split -customC-pp -customLst -l -dSTM8L15X_MD -dTSLPRM_STM8L1XX_SW_ACQ -i..\..\..\..\libraries\epaper_display_cog_driver\inc -i..\..\..\..\epd\inc -i..\..\..\..\source\inc -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,3,4,16,3,6
+
+[Root.User.Config.0.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 -xx -l $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.User.Config.0.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.User.Config.1.Settings.0]
+String.6.0=2014,2,24,11,33,25
+String.8.0=Release
+Int.0=0
+Int.1=0
+
+[Root.User.Config.1.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 -i..\..\..\..\libraries\epaper_display_cog_driver\inc  -i..\..\..\..\epd\inc  -i..\..\..\..\source\inc  -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc +mods0 -customC-pp $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.User.Config.1.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.User.Config.1.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.User.User\inc]
+ElemType=Folder
+PathName=User\inc
+Child=Root.User.User\inc...\..\inc\main.h
+Next=Root.User.User\src
+
+[Root.User.User\inc...\..\inc\main.h]
+ElemType=File
+PathName=..\..\inc\main.h
+Next=Root.User.User\inc...\..\inc\stm8l15x_conf.h
+
+[Root.User.User\inc...\..\inc\stm8l15x_conf.h]
+ElemType=File
+PathName=..\..\inc\stm8l15x_conf.h
+Next=Root.User.User\inc...\..\inc\stm8l15x_it.h
+
+[Root.User.User\inc...\..\inc\stm8l15x_it.h]
+ElemType=File
+PathName=..\..\inc\stm8l15x_it.h
+Next=Root.User.User\inc...\..\inc\stmcriticalsection.h
+
+[Root.User.User\inc...\..\inc\stmcriticalsection.h]
+ElemType=File
+PathName=..\..\inc\stmcriticalsection.h
+
+[Root.User.User\src]
+ElemType=Folder
+PathName=User\src
+Child=Root.User.User\src...\..\src\main.c
+
+[Root.User.User\src...\..\src\main.c]
+ElemType=File
+PathName=..\..\src\main.c
+Next=Root.User.User\src...\..\src\stm8l15x_conf.c
+
+[Root.User.User\src...\..\src\stm8l15x_conf.c]
+ElemType=File
+PathName=..\..\src\stm8l15x_conf.c
+Next=Root.User.User\src...\..\src\stm8l15x_it.c
+
+[Root.User.User\src...\..\src\stm8l15x_it.c]
+ElemType=File
+PathName=..\..\src\stm8l15x_it.c
+Next=Root.User.User\src...\..\src\stmcriticalsection.c
+
+[Root.User.User\src...\..\src\stmcriticalsection.c]
+ElemType=File
+PathName=..\..\src\stmcriticalsection.c
+Next=Root.User.User\src.stm8_interrupt_vector.c
+
+[Root.User.User\src.stm8_interrupt_vector.c]
+ElemType=File
+PathName=stm8_interrupt_vector.c
+
+[Root.User_ePaper]
+ElemType=Folder
+PathName=User_ePaper
+Child=Root.User_ePaper.User_ePaper\inc
+Next=Root.ePaper_Display_COG_Driver
+Config.0=Root.User_ePaper.Config.0
+Config.1=Root.User_ePaper.Config.1
+
+[Root.User_ePaper.Config.0]
+Settings.0.0=Root.User_ePaper.Config.0.Settings.0
+Settings.0.1=Root.User_ePaper.Config.0.Settings.1
+Settings.0.2=Root.User_ePaper.Config.0.Settings.2
+Settings.0.3=Root.User_ePaper.Config.0.Settings.3
+
+[Root.User_ePaper.Config.1]
+Settings.1.0=Root.User_ePaper.Config.1.Settings.0
+Settings.1.1=Root.User_ePaper.Config.1.Settings.1
+Settings.1.2=Root.User_ePaper.Config.1.Settings.2
+Settings.1.3=Root.User_ePaper.Config.1.Settings.3
+
+[Root.User_ePaper.Config.0.Settings.0]
+String.6.0=2014,2,25,17,55,36
+String.8.0=Debug
+Int.0=0
+Int.1=0
+
+[Root.User_ePaper.Config.0.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 +modsl0 -customDebCompat -customOpt +compact +split -customC-pp -customLst -l -dSTM8L15X_MD -dTSLPRM_STM8L1XX_SW_ACQ -i..\..\..\..\libraries\epaper_display_cog_driver\inc -i..\..\..\..\epd\inc -i..\..\..\..\source\inc -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,3,4,16,3,6
+
+[Root.User_ePaper.Config.0.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 -xx -l $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.User_ePaper.Config.0.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.User_ePaper.Config.1.Settings.0]
+String.6.0=2014,2,25,17,55,36
+String.8.0=Release
+Int.0=0
+Int.1=0
+
+[Root.User_ePaper.Config.1.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 -i..\..\..\..\libraries\epaper_display_cog_driver\inc  -i..\..\..\..\epd\inc  -i..\..\..\..\source\inc  -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc +mods0 -customC-pp $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.User_ePaper.Config.1.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.User_ePaper.Config.1.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.User_ePaper.User_ePaper\inc]
+ElemType=Folder
+PathName=User_ePaper\inc
+Child=Root.User_ePaper.User_ePaper\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_conf.h
+Next=Root.User_ePaper.User_ePaper\src
+
+[Root.User_ePaper.User_ePaper\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_conf.h]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\inc\epd_conf.h
+Next=Root.User_ePaper.User_ePaper\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_pervasive_displays.h
+
+[Root.User_ePaper.User_ePaper\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_pervasive_displays.h]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\inc\epd_pervasive_displays.h
+Next=Root.User_ePaper.User_ePaper\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_hardware_gpio.h
+
+[Root.User_ePaper.User_ePaper\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_hardware_gpio.h]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\inc\epd_hardware_gpio.h
+
+[Root.User_ePaper.User_ePaper\src]
+ElemType=Folder
+PathName=User_ePaper\src
+Child=Root.User_ePaper.User_ePaper\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_hardware_gpio_stm8l15x.c
+
+[Root.User_ePaper.User_ePaper\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_hardware_gpio_stm8l15x.c]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\src\epd_hardware_gpio_stm8l15x.c
+
+[Root.ePaper_Display_COG_Driver]
+ElemType=Folder
+PathName=ePaper_Display_COG_Driver
+Child=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc
+Config.0=Root.ePaper_Display_COG_Driver.Config.0
+Config.1=Root.ePaper_Display_COG_Driver.Config.1
+
+[Root.ePaper_Display_COG_Driver.Config.0]
+Settings.0.0=Root.ePaper_Display_COG_Driver.Config.0.Settings.0
+Settings.0.1=Root.ePaper_Display_COG_Driver.Config.0.Settings.1
+Settings.0.2=Root.ePaper_Display_COG_Driver.Config.0.Settings.2
+Settings.0.3=Root.ePaper_Display_COG_Driver.Config.0.Settings.3
+
+[Root.ePaper_Display_COG_Driver.Config.1]
+Settings.1.0=Root.ePaper_Display_COG_Driver.Config.1.Settings.0
+Settings.1.1=Root.ePaper_Display_COG_Driver.Config.1.Settings.1
+Settings.1.2=Root.ePaper_Display_COG_Driver.Config.1.Settings.2
+Settings.1.3=Root.ePaper_Display_COG_Driver.Config.1.Settings.3
+
+[Root.ePaper_Display_COG_Driver.Config.0.Settings.0]
+String.6.0=2014,2,25,17,49,26
+String.8.0=Debug
+Int.0=0
+Int.1=0
+
+[Root.ePaper_Display_COG_Driver.Config.0.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 +modsl0 -customDebCompat -customOpt +compact +split -customC-pp -customLst -l -dSTM8L15X_MD -dTSLPRM_STM8L1XX_SW_ACQ -i..\..\..\..\libraries\epaper_display_cog_driver\inc -i..\..\..\..\epd\inc -i..\..\..\..\source\inc -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,3,4,16,3,6
+
+[Root.ePaper_Display_COG_Driver.Config.0.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 -xx -l $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.ePaper_Display_COG_Driver.Config.0.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.ePaper_Display_COG_Driver.Config.1.Settings.0]
+String.6.0=2014,2,25,17,49,26
+String.8.0=Release
+Int.0=0
+Int.1=0
+
+[Root.ePaper_Display_COG_Driver.Config.1.Settings.1]
+String.2.0=Compiling $(InputFile)...
+String.3.0=cxstm8 -i..\..\..\..\libraries\epaper_display_cog_driver\inc  -i..\..\..\..\epd\inc  -i..\..\..\..\source\inc  -i..\..\inc -i..\..\..\..\libraries\stmtouch_driver\inc -i..\..\..\..\libraries\stm8l15x_stdperiph_driver\inc +mods0 -customC-pp $(ToolsetIncOpts) -cl$(IntermPath) -co$(IntermPath) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.ePaper_Display_COG_Driver.Config.1.Settings.2]
+String.2.0=Assembling $(InputFile)...
+String.3.0=castm8 $(ToolsetIncOpts) -o$(IntermPath)$(InputName).$(ObjectExt) $(InputFile)
+String.4.0=$(IntermPath)$(InputName).$(ObjectExt)
+String.5.0=$(IntermPath)$(InputName).ls
+String.6.0=2014,2,24,11,31,34
+
+[Root.ePaper_Display_COG_Driver.Config.1.Settings.3]
+String.2.0=Performing Custom Build on $(InputFile)
+String.3.0=
+String.4.0=
+String.5.0=
+String.6.0=2014,2,24,11,31,34
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc]
+ElemType=Folder
+PathName=ePaper_Display_COG_Driver\inc
+Child=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_spi.h
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_spi.h]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\inc\epd_spi.h
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_process.h
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_process.h]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\inc\epd_process.h
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_image_data.h
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_image_data.h]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\inc\epd_image_data.h
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_hardware_driver.h
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_hardware_driver.h]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\inc\epd_hardware_driver.h
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_controller.h
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\inc...\..\..\..\libraries\epaper_display_cog_driver\inc\epd_controller.h]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\inc\epd_controller.h
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src]
+ElemType=Folder
+PathName=ePaper_Display_COG_Driver\src
+Child=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_process_v230.c
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_process_v230.c]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\src\epd_process_v230.c
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_spi.c
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_spi.c]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\src\epd_spi.c
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_image_data.c
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_image_data.c]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\src\epd_image_data.c
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_hardware_driver.c
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_hardware_driver.c]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\src\epd_hardware_driver.c
+Next=Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_controller.c
+
+[Root.ePaper_Display_COG_Driver.ePaper_Display_COG_Driver\src...\..\..\..\libraries\epaper_display_cog_driver\src\epd_controller.c]
+ElemType=File
+PathName=..\..\..\..\libraries\epaper_display_cog_driver\src\epd_controller.c
