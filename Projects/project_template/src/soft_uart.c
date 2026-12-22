@@ -2,7 +2,6 @@
 #include "stm8l15x_clk.h"
 #include "stm8l15x_gpio.h"
 #include "stm8l15x_tim1.h"
-#include "soft_uart.h"
 
 #define BIT_TICKS 104U   /* 9600 baud with a 1 MHz timer. */
 
@@ -15,6 +14,12 @@ void soft_uart_init(void) /* initial GPIO and TIM*/
     TIM1_TimeBaseInit(divider - 1U, TIM1_CounterMode_Up, 0xFFFFU, 0);
     TIM1_PrescalerConfig(divider - 1U, TIM1_PSCReloadMode_Immediate);
     TIM1_Cmd(ENABLE);
+}
+
+void soft_uart_stop(void)
+{
+    TIM1_Cmd(DISABLE);
+    CLK_PeripheralClockConfig(CLK_Peripheral_TIM1, DISABLE);
 }
 
 static void wait_until(uint16_t deadline)
