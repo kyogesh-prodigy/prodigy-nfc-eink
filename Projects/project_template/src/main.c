@@ -33,6 +33,7 @@
 #include "sic_usart.h"
 #include "sic_exti.h"
 #include "sic_eink.h"
+#include "soft_uart.h"
 #include "tsl_user.h"
 /* Private typedefs ----------------------------------------------------------*/
 
@@ -116,8 +117,21 @@ void main(void)
 				EINK_READY();
 				
 				if ( checksum == RxRecv[length] ) {
-					EINK_Process( index, RxRecv, length );
-					USART_SendByte( CMD_EINK );
+                    uint8_t image_in_progress = halfbreak || lineCounter < EINK_VERTICAL_SIZE;
+
+                    EINK_Process(index, RxRecv, length);
+                    USART_SendByte(CMD_EINK);
+
+                    if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE)
+                    {
+                        soft_uart_init();
+                        soft_uart_putc('D');
+                        soft_uart_putc('O');
+                        soft_uart_putc('N');
+                        soft_uart_putc('E');
+                        soft_uart_putc('\n');
+                        soft_uart_stop();
+                    }
 					
 				} else {
 					USART_SendByte( CMD_GET_ERROR );
