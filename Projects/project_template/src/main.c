@@ -52,6 +52,7 @@ void RTC_SoftWakeup(uint16_t);
 void PrepareToSleep(void);
 void AfterWakeup(void);
 
+
 /**
   * @brief  Main routine.
   * @param  None
