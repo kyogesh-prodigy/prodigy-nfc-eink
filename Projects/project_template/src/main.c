@@ -138,6 +138,41 @@ void main(void)
 				}
 				 
 			}
+      else if ( command == CMD_CHECKIN_MODE ) {
+        uint8_t type = 1;
+        USART_IRQ_RecvByte( &length );
+				USART_IRQ_RecvByte( &index );
+				checksum = (length ^ index);
+				for ( i = 0; i < length; ++i ) {
+					USART_IRQ_RecvByte( &RxRecv[i] );
+					checksum ^= RxRecv[i];
+				}
+				USART_IRQ_RecvByte( &RxRecv[length] );
+				EINK_READY();
+
+      if (checksum == RxRecv[length] ) {
+                USART_SendByte( CMD_CHECKIN_MODE );
+                soft_uart_init();
+                soft_uart_putc('C');
+                soft_uart_putc('H');
+                soft_uart_putc('E');
+                soft_uart_putc('C');
+                soft_uart_putc('K');
+                soft_uart_putc('I');
+                soft_uart_putc('N');
+                soft_uart_putc(',');
+                for ( i = 0; i < length; ++i ) {
+                  soft_uart_putc( RxRecv[i] );
+                }
+                soft_uart_putc('\n');
+                soft_uart_stop();
+              } else {
+                USART_SendByte( CMD_GET_ERROR );
+              }
+
+
+      }
+
 			clock = 24;
 		} else if (clock == 0) {
 			if (lineCounter < EINK_VERTICAL_SIZE) {
