@@ -171,7 +171,6 @@ void PrepareToSleep(void) {
 	EINK_READY();
 }
 
-
 void AfterWakeup(void) {
 	SIC_Initialize();
 	EINK_Initialize();
@@ -185,6 +184,8 @@ void AfterWakeup(void) {
   * @retval None
   */
 void Init_GPIO(void) {
+	GPIO_Init(GPIOC, GPIO_Pin_5, GPIO_Mode_In_FL_No_IT);
+	
   // All GPIO in INPUT
   GPIOA->DDR |= 0x00;
   GPIOB->DDR = 0x00;
