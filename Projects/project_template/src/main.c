@@ -125,7 +125,7 @@ void main(void)
 
                     if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE)
                     {
-											stm32_ready = (GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_5) != RESET);
+											stm32_ready = (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_6) != RESET);
 											if (stm32_ready){
                         soft_uart_init();
                         soft_uart_putc('D');
@@ -156,8 +156,8 @@ void main(void)
 
       if (checksum == RxRecv[length] ) {
                 USART_SendByte( CMD_CHECKIN_MODE );
-								stm32_ready = (GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_5) != RESET);
-								if (ready){
+								stm32_ready = (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_6) != RESET);
+								if (stm32_ready){
 									soft_uart_init();
 									for ( i = 0; i < length; ++i ) {
 										soft_uart_putc( RxRecv[i] );
