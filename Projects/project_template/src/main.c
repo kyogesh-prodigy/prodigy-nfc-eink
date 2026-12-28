@@ -64,6 +64,7 @@ void main(void)
 {
 	uint8_t RxRecv[64];
 	uint8_t i, length, command, index, checksum, clock;
+	uint8_t stm32_ready;
 	/* System Clocks Configuration */  
 	//RTC_SoftWakeup(2375);// 8Hz
 	//RTC_WakeUpCmd(ENABLE); // Enable Wake Up Unit
@@ -124,6 +125,8 @@ void main(void)
 
                     if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE)
                     {
+											stm32_ready = (GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_5) != RESET);
+											if (stm32_ready){
                         soft_uart_init();
                         soft_uart_putc('D');
                         soft_uart_putc('O');
@@ -131,6 +134,7 @@ void main(void)
                         soft_uart_putc('E');
                         soft_uart_putc('\n');
                         soft_uart_stop();
+											}
                     }
 					
 				} else {
@@ -152,20 +156,15 @@ void main(void)
 
       if (checksum == RxRecv[length] ) {
                 USART_SendByte( CMD_CHECKIN_MODE );
-                soft_uart_init();
-                soft_uart_putc('C');
-                soft_uart_putc('H');
-                soft_uart_putc('E');
-                soft_uart_putc('C');
-                soft_uart_putc('K');
-                soft_uart_putc('I');
-                soft_uart_putc('N');
-                soft_uart_putc(',');
-                for ( i = 0; i < length; ++i ) {
-                  soft_uart_putc( RxRecv[i] );
-                }
-                soft_uart_putc('\n');
-                soft_uart_stop();
+								stm32_ready = (GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_5) != RESET);
+								if (ready){
+									soft_uart_init();
+									for ( i = 0; i < length; ++i ) {
+										soft_uart_putc( RxRecv[i] );
+									}
+									soft_uart_putc('\n');
+									soft_uart_stop();
+								}
               } else {
                 USART_SendByte( CMD_GET_ERROR );
               }
@@ -220,6 +219,8 @@ void AfterWakeup(void) {
   */
 void Init_GPIO(void) {
 	GPIO_Init(GPIOC, GPIO_Pin_5, GPIO_Mode_In_FL_No_IT);
+	GPIO_Init(GPIOC, GPIO_Pin_6, GPIO_Mode_In_FL_No_IT);
+
 	
   // All GPIO in INPUT
   GPIOA->DDR |= 0x00;
