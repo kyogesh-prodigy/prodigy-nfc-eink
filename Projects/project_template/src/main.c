@@ -54,6 +54,9 @@ void PrepareToSleep(void);
 void AfterWakeup(void);
 
 
+static const uint8_t image_done[] = { 'D', 'O', 'N', 'E' };
+
+
 /**
   * @brief  Main routine.
   * @param  None
@@ -64,7 +67,8 @@ void main(void)
 {
 	uint8_t RxRecv[64];
 	uint8_t i, length, command, index, checksum, clock;
-	uint8_t stm32_ready;
+    const uint8_t *pending_uart_data = 0;
+    uint8_t pending_uart_length = 0;
 	/* System Clocks Configuration */  
 	//RTC_SoftWakeup(2375);// 8Hz
 	//RTC_WakeUpCmd(ENABLE); // Enable Wake Up Unit
@@ -93,7 +97,6 @@ void main(void)
   //============================================================================  
 	AfterWakeup( );
 	
-	//EINK_DefaultScreen( );
   //============================================================================
   // Main loop
   //============================================================================
@@ -102,8 +105,16 @@ void main(void)
 	EINK_READY( );
 	
   for (;;) {
+        if (pending_uart_data != 0) {
+            if (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_6) != RESET) {
+                soft_uart_msg(pending_uart_data, pending_uart_length);
+                pending_uart_data = 0;
+                EINK_READY();xed3
+            }
+            continue;
+        }
 		
-      // Execute other tasks...
+      // Main task
 		if ( USART_IRQ_RecvByte( &command ) == ERR_OK ) {
 			SIC_GetInfoBoard ( command );
 			if ( command == CMD_EINK ) {
@@ -123,20 +134,12 @@ void main(void)
                     EINK_Process(index, RxRecv, length);
                     USART_SendByte(CMD_EINK);
 
-                    if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE)
-                    {
-											stm32_ready = (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_6) != RESET);
-											if (stm32_ready){
-                        soft_uart_init();
-                        soft_uart_putc('D');
-                        soft_uart_putc('O');
-                        soft_uart_putc('N');
-                        soft_uart_putc('E');
-                        soft_uart_putc('\n');
-                        soft_uart_stop();
-											}
+                    if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE) {
+                        EINK_BUSY();
+                        pending_uart_data = image_done;
+                        pending_uart_length = sizeof(image_done);
                     }
-					
+
 				} else {
 					USART_SendByte( CMD_GET_ERROR );
 				}
@@ -155,16 +158,10 @@ void main(void)
 				EINK_READY();
 
       if (checksum == RxRecv[length] ) {
-                USART_SendByte( CMD_CHECKIN_MODE );
-								stm32_ready = (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_6) != RESET);
-								if (stm32_ready){
-									soft_uart_init();
-									for ( i = 0; i < length; ++i ) {
-										soft_uart_putc( RxRecv[i] );
-									}
-									soft_uart_putc('\n');
-									soft_uart_stop();
-								}
+                EINK_BUSY();
+                pending_uart_data = RxRecv;
+                pending_uart_length = length;
+                USART_SendByte(CMD_CHECKIN_MODE);
               } else {
                 USART_SendByte( CMD_GET_ERROR );
               }
