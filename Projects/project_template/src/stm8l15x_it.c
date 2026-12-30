@@ -38,6 +38,7 @@
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
+extern volatile uint8_t rtc_wakeup_elapsed;
 /* Private function prototypes -----------------------------------------------*/
 /* Private functions ---------------------------------------------------------*/
 /* Public functions ----------------------------------------------------------*/
@@ -118,7 +119,13 @@ INTERRUPT_HANDLER(RTC_CSSLSE_IRQHandler,4)
     /* In order to detect unexpected events during development,
        it is recommended to set a breakpoint on the following instruction.
     */
- RTC->ISR2 &= (uint8_t)(~0x04);
+		
+	if (RTC_GetITStatus(RTC_IT_WUT) != RESET) {
+			RTC_ClearITPendingBit(RTC_IT_WUT);
+			rtc_wakeup_elapsed = 1;
+		}
+		
+ 
 }
 
 /**

@@ -36,6 +36,8 @@
 #include "soft_uart.h"
 #include "tsl_user.h"
 #include "stm8l15x_pwr.h"
+#include "stm8l15x_clk.h"
+#include "stm8l15x_tim4.h"
 /* Private typedefs ----------------------------------------------------------*/
 
 /* Private defines -----------------------------------------------------------*/
@@ -53,9 +55,11 @@ void RTC_SoftWakeup(uint16_t);
 
 void PrepareToSleep(void);
 void AfterWakeup(void);
+static void WaitBeforeImageDone(void);
 
 
 static const uint8_t image_done[] = { 'D', 'O', 'N', 'E' };
+volatile uint8_t rtc_wakeup_elapsed = 0;
 
 
 /**
@@ -131,9 +135,12 @@ void main(void)
                     USART_SendByte(CMD_EINK);
 
                     if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE) {
-                        GPIO_SetBits(GPIOC, GPIO_Pin_6);
                         EINK_BUSY();
+                        WaitBeforeImageDone();
+                        GPIO_SetBits(GPIOC, GPIO_Pin_6);
                         soft_uart_msg(image_done, sizeof(image_done));
+												WaitBeforeImageDone();
+												GPIO_ResetBits(GPIOC, GPIO_Pin_6);
                         EINK_READY();
                     }
 
@@ -161,7 +168,6 @@ void main(void)
               EINK_READY();
 
       }
-
 			clock = 24;
 		} else if (clock == 0) {
 			if (lineCounter < EINK_VERTICAL_SIZE) {
@@ -188,6 +194,30 @@ void main(void)
   }
 }
 
+static void WaitBeforeImageDone(void)
+{
+    PrepareToSleep();
+
+    rtc_wakeup_elapsed = 0;
+    RTC_SoftWakeup(11874U);
+    RTC_ClearITPendingBit(RTC_IT_WUT);
+    RTC_WakeUpCmd(ENABLE);
+
+    for (;;) {
+        disableInterrupts();
+        if (rtc_wakeup_elapsed != 0) {
+            enableInterrupts();
+            break;
+        }
+        halt();
+        enableInterrupts();
+    }
+
+    RTC_WakeUpCmd(DISABLE);
+    RTC_ITConfig(RTC_IT_WUT, DISABLE);
+    AfterWakeup();
+}
+
 void PrepareToSleep(void) {
 	SIC_UARTDisable();
 	Init_GPIO();
@@ -211,25 +241,21 @@ void Init_GPIO(void) {
 	GPIO_Init(GPIOC, GPIO_Pin_5, GPIO_Mode_In_FL_No_IT);
 
 	
-  // All GPIO in INPUT
+  // Set the other ports to input without changing Port C.
   GPIOA->DDR |= 0x00;
   GPIOB->DDR = 0x00;
-  // Keep the PC6 completion output latched when preparing for Halt.
-  GPIOC->DDR &= GPIO_Pin_6;
   GPIOD->DDR = 0x00;
   GPIOE->DDR = 0x00;
   
-  // All GPIO OD
+  // Clear output type settings on the other ports.
   GPIOA->CR1 |= 0x00; 
   GPIOB->CR1 = 0x00;
-  GPIOC->CR1 &= GPIO_Pin_6;
   GPIOD->CR1 = 0x00;
   GPIOE->CR1 = 0x00;
   
-  // All GPIO LOW
+  // Clear output latches on the other ports.
   GPIOA->ODR &= 0x01; // without SWIM
   GPIOB->ODR = 0;
-  GPIOC->ODR &= GPIO_Pin_6;
   GPIOD->ODR = 0;
   GPIOE->ODR = 0;
 	
