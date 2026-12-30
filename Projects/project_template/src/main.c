@@ -35,6 +35,8 @@
 #include "sic_eink.h"
 #include "soft_uart.h"
 #include "tsl_user.h"
+#include "stm8l15x_exti.h"
+#include "stm8l15x_pwr.h"
 /* Private typedefs ----------------------------------------------------------*/
 
 /* Private defines -----------------------------------------------------------*/
@@ -54,6 +56,9 @@ void PrepareToSleep(void);
 void AfterWakeup(void);
 
 
+static const uint8_t image_done[] = { 'D', 'O', 'N', 'E' };
+
+
 /**
   * @brief  Main routine.
   * @param  None
@@ -64,6 +69,8 @@ void main(void)
 {
 	uint8_t RxRecv[64];
 	uint8_t i, length, command, index, checksum, clock;
+    const uint8_t *pending_uart_data = 0;
+    uint8_t pending_uart_length = 0;
 	/* System Clocks Configuration */  
 	//RTC_SoftWakeup(2375);// 8Hz
 	//RTC_WakeUpCmd(ENABLE); // Enable Wake Up Unit
@@ -71,6 +78,7 @@ void main(void)
 	//RTC_WakeUpCmd(DISABLE);
 	
   system_configure( );
+	PWR_UltraLowPowerCmd(ENABLE);
 	SIC_SetBootloader( DISABLE );
   //============================================================================
   // Init GPIO
@@ -92,7 +100,6 @@ void main(void)
   //============================================================================  
 	AfterWakeup( );
 	
-	//EINK_DefaultScreen( );
   //============================================================================
   // Main loop
   //============================================================================
@@ -101,8 +108,31 @@ void main(void)
 	EINK_READY( );
 	
   for (;;) {
+        if (pending_uart_data != 0) {
+					disableInterrupts();
+					EXTI_SetPinSensitivity(EXTI_Pin_6,EXTI_Trigger_Rising);
+					EXTI_ClearITPendingBit(EXTI_IT_Pin6);
+					GPIO_Init(GPIOC, GPIO_Pin_6, GPIO_Mode_In_FL_IT);
+
+
+            if (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_6) == RESET) {
+							halt();
+            }else{
+							enableInterrupts();
+						}
+
+					GPIO_Init(GPIOC,GPIO_Pin_6,GPIO_Mode_In_FL_No_IT);
+
+						if (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_6) != RESET){
+							soft_uart_msg(pending_uart_data, pending_uart_length);
+							pending_uart_data = 0;
+							pending_uart_length = 0;
+							EINK_READY();
+				}
+            continue;
+        }
 		
-      // Execute other tasks...
+      // Main task
 		if ( USART_IRQ_RecvByte( &command ) == ERR_OK ) {
 			SIC_GetInfoBoard ( command );
 			if ( command == CMD_EINK ) {
@@ -122,22 +152,41 @@ void main(void)
                     EINK_Process(index, RxRecv, length);
                     USART_SendByte(CMD_EINK);
 
-                    if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE)
-                    {
-                        soft_uart_init();
-                        soft_uart_putc('D');
-                        soft_uart_putc('O');
-                        soft_uart_putc('N');
-                        soft_uart_putc('E');
-                        soft_uart_putc('\n');
-                        soft_uart_stop();
+                    if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE) {
+                        EINK_BUSY();
+                        pending_uart_data = image_done;
+                        pending_uart_length = sizeof(image_done);
                     }
-					
+
 				} else {
 					USART_SendByte( CMD_GET_ERROR );
 				}
 				 
 			}
+      else if ( command == CMD_CHECKIN_MODE ) {
+        uint8_t type = 1;
+        USART_IRQ_RecvByte( &length );
+				USART_IRQ_RecvByte( &index );
+				checksum = (length ^ index);
+				for ( i = 0; i < length; ++i ) {
+					USART_IRQ_RecvByte( &RxRecv[i] );
+					checksum ^= RxRecv[i];
+				}
+				USART_IRQ_RecvByte( &RxRecv[length] );
+				EINK_READY();
+
+      if (checksum == RxRecv[length] ) {
+                EINK_BUSY();
+                pending_uart_data = RxRecv;
+                pending_uart_length = length;
+                USART_SendByte(CMD_CHECKIN_MODE);
+              } else {
+                USART_SendByte( CMD_GET_ERROR );
+              }
+
+
+      }
+
 			clock = 24;
 		} else if (clock == 0) {
 			if (lineCounter < EINK_VERTICAL_SIZE) {
@@ -185,6 +234,8 @@ void AfterWakeup(void) {
   */
 void Init_GPIO(void) {
 	GPIO_Init(GPIOC, GPIO_Pin_5, GPIO_Mode_In_FL_No_IT);
+	GPIO_Init(GPIOC, GPIO_Pin_6, GPIO_Mode_In_FL_No_IT);
+
 	
   // All GPIO in INPUT
   GPIOA->DDR |= 0x00;

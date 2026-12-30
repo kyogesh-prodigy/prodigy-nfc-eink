@@ -27,7 +27,8 @@ void EINK_Initialize( void ) {
 }
 
 void EINK_Process( uint8_t idx, uint8_t *data, uint8_t length ) {
-	int8_t i, buffer, line;
+	int8_t i, buffer;
+	uint8_t line;
 	
 	if ( halfbreak ) {
 		EINK_Reset();

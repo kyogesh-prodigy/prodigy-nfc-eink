@@ -244,6 +244,7 @@ INTERRUPT_HANDLER(EXTI6_IRQHandler,14)
     /* In order to detect unexpected events during development,
        it is recommended to set a breakpoint on the following instruction.
     */
+		EXTI_ClearITPendingBit(EXTI_IT_Pin6);
 }
 
 /**

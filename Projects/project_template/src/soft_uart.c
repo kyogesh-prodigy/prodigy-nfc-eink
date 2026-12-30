@@ -60,3 +60,16 @@ void soft_uart_putc(uint8_t byte)
     deadline += BIT_TICKS;
     wait_until(deadline);
 }
+
+void soft_uart_msg(const uint8_t *data, uint8_t length)
+{
+    uint8_t i;
+		soft_uart_init();
+
+    for (i = 0; i < length; ++i) {
+        soft_uart_putc(data[i]);
+    }
+		soft_uart_putc('\n');
+
+    soft_uart_stop();
+}

@@ -141,6 +141,8 @@ typedef enum {
 #define CMD_SET_BOOTLOADER_ON					0x19
 
 #define CMD_GET_ERROR									0x1F
+  // custom commands
+#define CMD_CHECKIN_MODE              0x30
 
 /* Exported macro ------------------------------------------------------------*/
 #define ERR_TIMEOUT(CONDITION)				for ( errTimeout = 0; CONDITION; ++errTimeout ) \
