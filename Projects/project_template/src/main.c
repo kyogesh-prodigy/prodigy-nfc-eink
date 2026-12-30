@@ -110,12 +110,7 @@ void main(void)
       // Main task
 		if ( USART_IRQ_RecvByte( &command ) == ERR_OK ) {
 			SIC_GetInfoBoard ( command );
-			if ( command == CMD_EINK_RESTART ) {
-				GPIO_ResetBits(GPIOC, GPIO_Pin_6);
-				EINK_Restart();
-				USART_SendByte(CMD_EINK_RESTART);
-				EINK_READY();
-			} else if ( command == CMD_EINK ) {
+			if ( command == CMD_EINK ) {
 				USART_IRQ_RecvByte( &length );
 				USART_IRQ_RecvByte( &index );
 				checksum = (length ^ index);

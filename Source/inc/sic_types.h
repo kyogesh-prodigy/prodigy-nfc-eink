@@ -143,7 +143,6 @@ typedef enum {
 #define CMD_GET_ERROR									0x1F
   // custom commands
 #define CMD_CHECKIN_MODE              0x30
-#define CMD_EINK_RESTART              0x32
 
 /* Exported macro ------------------------------------------------------------*/
 #define ERR_TIMEOUT(CONDITION)				for ( errTimeout = 0; CONDITION; ++errTimeout ) \
