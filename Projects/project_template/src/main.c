@@ -35,6 +35,7 @@
 #include "sic_eink.h"
 #include "soft_uart.h"
 #include "tsl_user.h"
+#include "stm8l15x_pwr.h"
 /* Private typedefs ----------------------------------------------------------*/
 
 /* Private defines -----------------------------------------------------------*/
@@ -67,8 +68,6 @@ void main(void)
 {
 	uint8_t RxRecv[64];
 	uint8_t i, length, command, index, checksum, clock;
-    const uint8_t *pending_uart_data = 0;
-    uint8_t pending_uart_length = 0;
 	/* System Clocks Configuration */  
 	//RTC_SoftWakeup(2375);// 8Hz
 	//RTC_WakeUpCmd(ENABLE); // Enable Wake Up Unit
@@ -76,11 +75,13 @@ void main(void)
 	//RTC_WakeUpCmd(DISABLE);
 	
   system_configure( );
+	PWR_UltraLowPowerCmd(ENABLE);
 	SIC_SetBootloader( DISABLE );
   //============================================================================
   // Init GPIO
   //============================================================================
 	Init_GPIO();
+	GPIO_Init(GPIOC, GPIO_Pin_6, GPIO_Mode_Out_PP_Low_Slow);
 
   //============================================================================
   // Init STMTouch driver
@@ -105,19 +106,16 @@ void main(void)
 	EINK_READY( );
 	
   for (;;) {
-        if (pending_uart_data != 0) {
-            if (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_6) != RESET) {
-                soft_uart_msg(pending_uart_data, pending_uart_length);
-                pending_uart_data = 0;
-                EINK_READY();xed3
-            }
-            continue;
-        }
 		
       // Main task
 		if ( USART_IRQ_RecvByte( &command ) == ERR_OK ) {
 			SIC_GetInfoBoard ( command );
-			if ( command == CMD_EINK ) {
+			if ( command == CMD_EINK_RESTART ) {
+				GPIO_ResetBits(GPIOC, GPIO_Pin_6);
+				EINK_Restart();
+				USART_SendByte(CMD_EINK_RESTART);
+				EINK_READY();
+			} else if ( command == CMD_EINK ) {
 				USART_IRQ_RecvByte( &length );
 				USART_IRQ_RecvByte( &index );
 				checksum = (length ^ index);
@@ -131,13 +129,17 @@ void main(void)
 				if ( checksum == RxRecv[length] ) {
                     uint8_t image_in_progress = halfbreak || lineCounter < EINK_VERTICAL_SIZE;
 
+                    if (index == 0 || halfbreak) {
+                        GPIO_ResetBits(GPIOC, GPIO_Pin_6);
+                    }
                     EINK_Process(index, RxRecv, length);
                     USART_SendByte(CMD_EINK);
 
                     if (image_in_progress && lineCounter >= EINK_VERTICAL_SIZE) {
+                        GPIO_SetBits(GPIOC, GPIO_Pin_6);
                         EINK_BUSY();
-                        pending_uart_data = image_done;
-                        pending_uart_length = sizeof(image_done);
+                        soft_uart_msg(image_done, sizeof(image_done));
+                        EINK_READY();
                     }
 
 				} else {
@@ -155,17 +157,13 @@ void main(void)
 					checksum ^= RxRecv[i];
 				}
 				USART_IRQ_RecvByte( &RxRecv[length] );
-				EINK_READY();
-
       if (checksum == RxRecv[length] ) {
-                EINK_BUSY();
-                pending_uart_data = RxRecv;
-                pending_uart_length = length;
                 USART_SendByte(CMD_CHECKIN_MODE);
+                soft_uart_msg(RxRecv, length);
               } else {
                 USART_SendByte( CMD_GET_ERROR );
               }
-
+              EINK_READY();
 
       }
 
@@ -216,27 +214,27 @@ void AfterWakeup(void) {
   */
 void Init_GPIO(void) {
 	GPIO_Init(GPIOC, GPIO_Pin_5, GPIO_Mode_In_FL_No_IT);
-	GPIO_Init(GPIOC, GPIO_Pin_6, GPIO_Mode_In_FL_No_IT);
 
 	
   // All GPIO in INPUT
   GPIOA->DDR |= 0x00;
   GPIOB->DDR = 0x00;
-  GPIOC->DDR = 0x00;
+  // Keep the PC6 completion output latched when preparing for Halt.
+  GPIOC->DDR &= GPIO_Pin_6;
   GPIOD->DDR = 0x00;
   GPIOE->DDR = 0x00;
   
   // All GPIO OD
   GPIOA->CR1 |= 0x00; 
   GPIOB->CR1 = 0x00;
-  GPIOC->CR1 = 0x00;
+  GPIOC->CR1 &= GPIO_Pin_6;
   GPIOD->CR1 = 0x00;
   GPIOE->CR1 = 0x00;
   
   // All GPIO LOW
   GPIOA->ODR &= 0x01; // without SWIM
   GPIOB->ODR = 0;
-  GPIOC->ODR = 0;
+  GPIOC->ODR &= GPIO_Pin_6;
   GPIOD->ODR = 0;
   GPIOE->ODR = 0;
 	

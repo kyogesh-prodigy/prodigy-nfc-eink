@@ -80,6 +80,11 @@ int main(void)
     assert(scan_count == 0);
     assert(power_off_count == 0);
 
+    EINK_Restart();
+    assert(power_off_count == 1 && bCounter == 0 && halfbreak == 1);
+    initialize_count = clean_count = power_off_count = 0;
+    EINK_Process(0, image[0], ROW_BYTES - 1);
+
     EINK_Process(0, image[0] + ROW_BYTES - 1, 1);
     assert(scan_count == 1);
     assert(scans_per_row[0] == 1);

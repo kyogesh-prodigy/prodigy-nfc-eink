@@ -32,6 +32,7 @@
 void EINK_Initialize( void );
 void EINK_Process( uint8_t, uint8_t *, uint8_t );
 void EINK_Reset( void );
+void EINK_Restart( void );
 void EINK_RefreshScreen( void ) ;
 void EINK_DefaultScreen( void ) ;
 #endif /* __SIC_EINK_H */

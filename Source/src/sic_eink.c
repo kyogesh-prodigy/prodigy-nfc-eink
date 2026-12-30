@@ -27,7 +27,8 @@ void EINK_Initialize( void ) {
 }
 
 void EINK_Process( uint8_t idx, uint8_t *data, uint8_t length ) {
-	int8_t i, buffer, line;
+	int8_t i, buffer;
+	uint8_t line;
 	
 	if ( halfbreak ) {
 		EINK_Reset();
@@ -70,6 +71,15 @@ void EINK_Process( uint8_t idx, uint8_t *data, uint8_t length ) {
 		EINK_READY();
   }
 	
+}
+
+void EINK_Restart( void ) {
+	if (!halfbreak && lineCounter < EINK_VERTICAL_SIZE) {
+		EPD_PowerOff(USE_EPD_Type);
+	}
+	EINK_Reset();
+	lineCounter = EINK_VERTICAL_SIZE;
+	halfbreak = 1;
 }
 
 void EINK_Reset( void ) {
